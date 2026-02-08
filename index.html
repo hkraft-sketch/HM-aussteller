@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hannover Messe 2026 - Aussteller</title>
+<style>
+  :root {
+    --primary: #003366;
+    --primary-light: #004d99;
+    --accent: #e63946;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --border: #dde1e7;
+    --text: #1a1a2e;
+    --text-light: #5a6072;
+    --text-lighter: #8891a4;
+    --shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --radius: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  header .subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+  }
+
+  .controls {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 72px;
+    z-index: 99;
+    box-shadow: var(--shadow);
+  }
+
+  .controls-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .search-box input:focus { border-color: var(--primary-light); }
+
+  .search-box::before {
+    content: "\1F50D";
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    opacity: 0.5;
+  }
+
+  select {
+    padding: 0.6rem 0.75rem;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+    min-width: 150px;
+  }
+
+  select:focus { border-color: var(--primary-light); }
+
+  .stats {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    padding: 0.5rem 2rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats span { font-weight: 600; color: var(--primary); }
+
+  .table-wrap {
+    padding: 0 1rem 2rem;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 0.88rem;
+  }
+
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 0.6rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  thead th:hover { background: var(--primary-light); }
+
+  thead th .sort-arrow {
+    margin-left: 4px;
+    opacity: 0.4;
+    font-size: 0.7rem;
+  }
+
+  thead th.sorted-asc .sort-arrow,
+  thead th.sorted-desc .sort-arrow {
+    opacity: 1;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: #eef3fa; }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  tbody tr:nth-child(even):hover { background: #eef3fa; }
+
+  td {
+    padding: 0.6rem;
+    vertical-align: top;
+    max-width: 300px;
+  }
+
+  td.company-name {
+    font-weight: 600;
+    color: var(--primary);
+    min-width: 180px;
+  }
+
+  td a {
+    color: var(--primary-light);
+    text-decoration: none;
+  }
+
+  td a:hover { text-decoration: underline; }
+
+  .desc-cell {
+    max-width: 350px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    font-size: 0.82rem;
+    color: var(--text-light);
+    cursor: pointer;
+  }
+
+  .desc-cell.expanded {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .social-links a {
+    display: inline-block;
+    padding: 0.15rem 0.4rem;
+    background: #eef3fa;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--primary-light);
+    font-weight: 500;
+  }
+
+  .social-links a:hover {
+    background: var(--primary-light);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    background: #e8f0fe;
+    color: var(--primary);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .badge.partner {
+    background: #fef3e2;
+    color: #b45309;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-lighter);
+    font-size: 1.1rem;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 4rem;
+    font-size: 1.2rem;
+    color: var(--text-light);
+  }
+
+  .btn-reset {
+    padding: 0.6rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .btn-reset:hover { background: #c1303b; }
+
+  .btn-export {
+    padding: 0.6rem 1rem;
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .btn-export:hover { background: #15803d; }
+
+  .hidden { display: none; }
+
+  @media (max-width: 768px) {
+    header { padding: 1rem; }
+    .controls { padding: 0.75rem 1rem; top: 60px; }
+    .search-box { min-width: 100%; }
+    .table-wrap { padding: 0 0.5rem 1rem; }
+    td, thead th { padding: 0.4rem; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Hannover Messe 2026 - Aussteller</h1>
+  <div class="subtitle" id="headerInfo">Lade Daten...</div>
+</header>
+
+<div class="controls">
+  <div class="controls-row">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Suche nach Firma, Ort, Land, Beschreibung..." autocomplete="off">
+    </div>
+    <select id="filterCountry"><option value="">Alle Länder</option></select>
+    <select id="filterHall"><option value="">Alle Hallen</option></select>
+    <select id="filterPartner"><option value="">Alle Bereiche</option></select>
+    <button class="btn-reset" onclick="resetFilters()">Zurücksetzen</button>
+    <button class="btn-export" onclick="exportFiltered()">CSV Export</button>
+  </div>
+</div>
+
+<div class="stats" id="statsBar">Lade...</div>
+
+<div class="table-wrap">
+  <div class="loading" id="loadingMsg">Lade CSV-Daten...</div>
+  <table id="mainTable" class="hidden">
+    <thead>
+      <tr id="headerRow"></tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+  <div class="no-results hidden" id="noResults">Keine Ergebnisse gefunden.</div>
+</div>
+
+<script>
+const CSV_FILE = 'Aussteller-3-enriched.csv';
+
+const COL_CONFIG = [
+  { key: 'Aussteller',      label: 'Aussteller',      show: true,  type: 'company' },
+  { key: 'Land',             label: 'Land',             show: true,  type: 'text' },
+  { key: 'Ort',              label: 'Ort',              show: true,  type: 'text' },
+  { key: 'PLZ',              label: 'PLZ',              show: false, type: 'text' },
+  { key: 'Bundesland',       label: 'Bundesland',       show: true,  type: 'text' },
+  { key: 'Messestand',       label: 'Messestand',       show: true,  type: 'text' },
+  { key: 'Partner bei',      label: 'Bereich',          show: true,  type: 'badge-partner' },
+  { key: 'Beschreibung',     label: 'Beschreibung',     show: true,  type: 'desc' },
+  { key: 'Straße',           label: 'Straße',           show: true,  type: 'text' },
+  { key: 'Telefon',          label: 'Telefon',          show: true,  type: 'phone' },
+  { key: 'Fax',              label: 'Fax',              show: false, type: 'phone' },
+  { key: 'Website Unternehmen', label: 'Website',       show: true,  type: 'link' },
+  { key: 'Social Media',     label: 'Social Media',     show: true,  type: 'social' },
+  { key: 'Ausstellerpräsentation', label: 'Profil',     show: true,  type: 'profile-link' },
+];
+
+let allData = [];
+let filteredData = [];
+let headers = [];
+let sortCol = -1;
+let sortDir = 1; // 1 = asc, -1 = desc
+
+async function loadCSV() {
+  const resp = await fetch(CSV_FILE);
+  const text = await resp.text();
+  const lines = text.split('\n');
+
+  // Find header row (skip title row)
+  let headerIdx = 0;
+  for (let i = 0; i < Math.min(5, lines.length); i++) {
+    if (lines[i].includes('Treffertyp') && lines[i].includes('Aussteller')) {
+      headerIdx = i;
+      break;
+    }
+  }
+
+  headers = parseCSVLine(lines[headerIdx]);
+
+  for (let i = headerIdx + 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const fields = parseCSVLine(line);
+    if (fields.length < 3) continue;
+
+    const row = {};
+    headers.forEach((h, j) => {
+      row[h] = (fields[j] || '').trim();
+    });
+    // Clean up Messestand quotes
+    if (row['Messestand']) {
+      row['Messestand'] = row['Messestand'].replace(/^"+|"+$/g, '');
+    }
+    allData.push(row);
+  }
+
+  buildFilters();
+  filteredData = [...allData];
+  renderTable();
+  document.getElementById('loadingMsg').classList.add('hidden');
+  document.getElementById('mainTable').classList.remove('hidden');
+  document.getElementById('headerInfo').textContent =
+    `${allData.length} Aussteller geladen`;
+}
+
+function parseCSVLine(line) {
+  const result = [];
+  let current = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (i + 1 < line.length && line[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        current += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ';') {
+        result.push(current);
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+  }
+  result.push(current);
+  return result;
+}
+
+function buildFilters() {
+  // Countries
+  const countries = [...new Set(allData.map(r => r['Land']).filter(Boolean))].sort();
+  const countrySelect = document.getElementById('filterCountry');
+  countries.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    countrySelect.appendChild(opt);
+  });
+
+  // Halls (extract from Messestand)
+  const halls = new Set();
+  allData.forEach(r => {
+    const m = (r['Messestand'] || '').match(/Halle\s+(\d+)/i);
+    if (m) halls.add('Halle ' + m[1]);
+  });
+  const hallSelect = document.getElementById('filterHall');
+  [...halls].sort((a, b) => {
+    const na = parseInt(a.replace(/\D/g, ''));
+    const nb = parseInt(b.replace(/\D/g, ''));
+    return na - nb;
+  }).forEach(h => {
+    const opt = document.createElement('option');
+    opt.value = h;
+    opt.textContent = h;
+    hallSelect.appendChild(opt);
+  });
+
+  // Partner areas
+  const partners = [...new Set(allData.map(r => r['Partner bei']).filter(Boolean))].sort();
+  const partnerSelect = document.getElementById('filterPartner');
+  partners.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    opt.textContent = p;
+    partnerSelect.appendChild(opt);
+  });
+}
+
+function applyFilters() {
+  const query = document.getElementById('searchInput').value.toLowerCase().trim();
+  const country = document.getElementById('filterCountry').value;
+  const hall = document.getElementById('filterHall').value;
+  const partner = document.getElementById('filterPartner').value;
+
+  filteredData = allData.filter(row => {
+    // Text search
+    if (query) {
+      const searchFields = ['Aussteller', 'Land', 'Ort', 'Bundesland', 'Beschreibung',
+                            'Messestand', 'Partner bei', 'Straße', 'PLZ'];
+      const match = searchFields.some(f => (row[f] || '').toLowerCase().includes(query));
+      if (!match) return false;
+    }
+
+    // Country filter
+    if (country && row['Land'] !== country) return false;
+
+    // Hall filter
+    if (hall) {
+      const messestand = row['Messestand'] || '';
+      if (!messestand.includes(hall)) return false;
+    }
+
+    // Partner filter
+    if (partner && row['Partner bei'] !== partner) return false;
+
+    return true;
+  });
+
+  // Re-apply sort
+  if (sortCol >= 0) {
+    sortData(sortCol, false);
+  }
+
+  renderTable();
+}
+
+function sortData(colIdx, toggle = true) {
+  const key = COL_CONFIG[colIdx].key;
+
+  if (toggle) {
+    if (sortCol === colIdx) {
+      sortDir *= -1;
+    } else {
+      sortCol = colIdx;
+      sortDir = 1;
+    }
+  }
+
+  filteredData.sort((a, b) => {
+    const va = (a[key] || '').toLowerCase();
+    const vb = (b[key] || '').toLowerCase();
+    if (va < vb) return -1 * sortDir;
+    if (va > vb) return 1 * sortDir;
+    return 0;
+  });
+
+  renderTable();
+}
+
+function renderTable() {
+  // Header
+  const headerRow = document.getElementById('headerRow');
+  headerRow.innerHTML = '';
+  COL_CONFIG.forEach((col, i) => {
+    if (!col.show) return;
+    const th = document.createElement('th');
+    th.textContent = col.label;
+    const arrow = document.createElement('span');
+    arrow.className = 'sort-arrow';
+    arrow.textContent = sortCol === i ? (sortDir === 1 ? ' \u25B2' : ' \u25BC') : ' \u25B2';
+    th.appendChild(arrow);
+    if (sortCol === i) {
+      th.className = sortDir === 1 ? 'sorted-asc' : 'sorted-desc';
+    }
+    th.addEventListener('click', () => sortData(i));
+    headerRow.appendChild(th);
+  });
+
+  // Body
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  const noResults = document.getElementById('noResults');
+  if (filteredData.length === 0) {
+    noResults.classList.remove('hidden');
+  } else {
+    noResults.classList.add('hidden');
+  }
+
+  // Render in chunks for performance
+  const fragment = document.createDocumentFragment();
+  const limit = Math.min(filteredData.length, 500); // Show first 500 for performance
+
+  for (let i = 0; i < limit; i++) {
+    const row = filteredData[i];
+    const tr = document.createElement('tr');
+
+    COL_CONFIG.forEach(col => {
+      if (!col.show) return;
+      const td = document.createElement('td');
+      const val = row[col.key] || '';
+
+      switch (col.type) {
+        case 'company':
+          td.className = 'company-name';
+          td.textContent = val;
+          break;
+
+        case 'desc':
+          td.className = 'desc-cell';
+          td.textContent = val;
+          td.addEventListener('click', () => td.classList.toggle('expanded'));
+          break;
+
+        case 'link':
+          if (val) {
+            const a = document.createElement('a');
+            a.href = val;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            try {
+              a.textContent = new URL(val).hostname.replace('www.', '');
+            } catch {
+              a.textContent = val;
+            }
+            td.appendChild(a);
+          }
+          break;
+
+        case 'profile-link':
+          if (val) {
+            const a = document.createElement('a');
+            a.href = val;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = 'Profil \u2192';
+            td.appendChild(a);
+          }
+          break;
+
+        case 'phone':
+          if (val) {
+            const a = document.createElement('a');
+            a.href = 'tel:' + val.replace(/\s/g, '');
+            a.textContent = val;
+            td.appendChild(a);
+          }
+          break;
+
+        case 'social':
+          if (val) {
+            td.className = 'social-links';
+            val.split(' | ').forEach(item => {
+              const a = document.createElement('a');
+              const parts = item.split(': ');
+              if (parts.length === 2) {
+                a.textContent = parts[0];
+                a.href = parts[1];
+              } else {
+                a.textContent = 'Link';
+                a.href = item;
+              }
+              a.target = '_blank';
+              a.rel = 'noopener';
+              td.appendChild(a);
+            });
+          }
+          break;
+
+        case 'badge-partner':
+          if (val) {
+            const span = document.createElement('span');
+            span.className = 'badge partner';
+            span.textContent = val;
+            td.appendChild(span);
+          }
+          break;
+
+        default:
+          td.textContent = val;
+      }
+
+      tr.appendChild(td);
+    });
+
+    fragment.appendChild(tr);
+  }
+
+  tbody.appendChild(fragment);
+
+  // Stats
+  const total = allData.length;
+  const shown = filteredData.length;
+  const displayCount = Math.min(shown, 500);
+  let statsText = `<span>${shown}</span> von ${total} Ausstellern`;
+  if (shown > 500) {
+    statsText += ` (zeige erste 500 - Suche eingrenzen f\u00FCr mehr)`;
+  }
+  document.getElementById('statsBar').innerHTML = statsText;
+}
+
+function resetFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('filterCountry').value = '';
+  document.getElementById('filterHall').value = '';
+  document.getElementById('filterPartner').value = '';
+  sortCol = -1;
+  sortDir = 1;
+  filteredData = [...allData];
+  renderTable();
+}
+
+function exportFiltered() {
+  const visibleCols = COL_CONFIG.filter(c => c.show);
+  const csvHeader = visibleCols.map(c => c.label).join(';');
+  const csvRows = filteredData.map(row =>
+    visibleCols.map(c => {
+      let val = row[c.key] || '';
+      if (val.includes(';') || val.includes('"') || val.includes('\n')) {
+        val = '"' + val.replace(/"/g, '""') + '"';
+      }
+      return val;
+    }).join(';')
+  );
+
+  const csvContent = '\uFEFF' + csvHeader + '\n' + csvRows.join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'aussteller_filtered.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Debounced search
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(applyFilters, 250);
+});
+
+document.getElementById('filterCountry').addEventListener('change', applyFilters);
+document.getElementById('filterHall').addEventListener('change', applyFilters);
+document.getElementById('filterPartner').addEventListener('change', applyFilters);
+
+// Keyboard shortcut: Escape to reset, / to focus search
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') resetFilters();
+  if (e.key === '/' && e.target.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+// Load on page ready
+loadCSV();
+</script>
+
+</body>
+</html>
